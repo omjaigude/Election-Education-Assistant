@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  body {
+    font-family: 'Public Sans', sans-serif;
+    background-color: #f7f9fb;
+    color: #191c1e;
+  }
+  .newsreader { font-family: 'Newsreader', serif; }
+  
+  /* Registration Guide Custom Steps */
+  .step-line::after {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 40px;
+      bottom: -24px;
+      width: 2px;
+      background-color: #e0e3e5;
+  }
+  .step-line-active::after {
+      background-color: #131b2e;
+  }
+  .last-step::after {
+      display: none;
+  }
+
+  /* Election Timeline Steps */
+  .step-active .step-line { background-color: #000000; }
+  .step-inactive .step-line { background-color: #c6c6cd; }
+}

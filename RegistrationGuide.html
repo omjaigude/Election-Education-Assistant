@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CivicPath | Voter Registration Guide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#57657b",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary": "#515f74",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#131b2e",
+                        "on-primary-container": "#7c839b",
+                        "on-tertiary-fixed": "#40000c",
+                        "primary-fixed-dim": "#bec6e0",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#40000c",
+                        "secondary-container": "#d5e3fd",
+                        "surface-tint": "#565e74",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-tertiary-container": "#f83256",
+                        "surface": "#f7f9fb",
+                        "tertiary": "#000000",
+                        "primary-fixed": "#dae2fd",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "surface-container": "#eceef0",
+                        "inverse-on-surface": "#eff1f3",
+                        "outline-variant": "#c6c6cd",
+                        "surface-variant": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-fixed": "#ffdada",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "outline": "#76777d",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-fixed": "#d5e3fd",
+                        "primary": "#000000",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "primary-container": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "16px",
+                        "xs": "8px",
+                        "margin": "32px",
+                        "xl": "64px",
+                        "base": "4px",
+                        "lg": "40px",
+                        "gutter": "24px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg": ["Newsreader"],
+                        "headline-md": ["Newsreader"],
+                        "body-md": ["Public Sans"],
+                        "headline-sm": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: -24px;
+            width: 2px;
+            background-color: #e0e3e5;
+        }
+        .step-line-active::after {
+            background-color: #131b2e;
+        }
+        .last-step::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- Top Navigation -->
+<nav class="sticky top-0 z-50 w-full flex justify-between items-center px-8 h-16 max-w-[1280px] mx-auto bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+<div class="text-xl font-bold text-slate-900 dark:text-white font-serif newsreader tracking-tight">CivicPath</div>
+<div class="hidden md:flex items-center space-x-gutter">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-serif newsreader tracking-tight" href="#">Timeline</a>
+<a class="text-slate-900 dark:text-white font-semibold border-b-2 border-slate-900 dark:border-white pb-1 font-serif newsreader tracking-tight" href="#">Registration</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-serif newsreader tracking-tight" href="#">How it Works</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-serif newsreader tracking-tight" href="#">Resources</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-lg transition-opacity active:opacity-80">Register to Vote</button>
+</nav>
+<main class="max-w-[1280px] mx-auto px-8 py-xl">
+<!-- Hero Section -->
+<header class="max-w-3xl mx-auto text-center mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-sm">Your Path to the Polls</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Registering to vote is the first step in making your voice heard. Follow our clear, four-step guide to complete your registration with confidence.</p>
+</header>
+<!-- Progress Indicator (Simplified for visual guidance) -->
+<div class="max-w-4xl mx-auto mb-lg">
+<div class="flex items-center justify-between px-4">
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">1</div>
+<span class="font-label-md text-on-primary-container">Eligibility</span>
+</div>
+<div class="h-[2px] flex-1 bg-primary-container mx-4"></div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full border-2 border-outline text-outline flex items-center justify-center font-bold">2</div>
+<span class="font-label-md text-outline">Documents</span>
+</div>
+<div class="h-[2px] flex-1 bg-surface-container-highest mx-4"></div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full border-2 border-outline text-outline flex items-center justify-center font-bold">3</div>
+<span class="font-label-md text-outline">Method</span>
+</div>
+<div class="h-[2px] flex-1 bg-surface-container-highest mx-4"></div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full border-2 border-outline text-outline flex items-center justify-center font-bold">4</div>
+<span class="font-label-md text-outline">Confirm</span>
+</div>
+</div>
+</div>
+<!-- Guide Canvas -->
+<div class="max-w-4xl mx-auto bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex flex-col gap-xl">
+<!-- Step 1: Check Eligibility -->
+<section class="relative step-line step-line-active flex gap-lg">
+<div class="flex-shrink-0 z-10">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold shadow-md">1</div>
+</div>
+<div class="flex-grow">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-xs">Check Eligibility</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Before you start, ensure you meet these core requirements to participate in federal elections.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant flex items-start gap-md group hover:border-primary transition-colors cursor-help">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">flag</span>
+<div>
+<h3 class="font-label-lg text-primary">U.S. Citizenship</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Must be a citizen by birth or naturalization.</p>
+</div>
+</div>
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant flex items-start gap-md group hover:border-primary transition-colors cursor-help">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">cake</span>
+<div>
+<h3 class="font-label-lg text-primary">Age Requirement</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Must be at least 18 years old on Election Day.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 2: Gather Documents -->
+<section class="relative step-line flex gap-lg opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex-shrink-0 z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant flex items-center justify-center font-bold">2</div>
+</div>
+<div class="flex-grow">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-xs">Gather Documents</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Have these items ready to make the registration process smooth and error-free.</p>
+<div class="bg-surface-container-low rounded-lg border border-outline-variant overflow-hidden">
+<ul class="divide-y divide-outline-variant">
+<li class="p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-primary-container">badge</span>
+<span class="font-body-md">State-issued Driver's License or ID</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-help" title="If you don't have this, you can use the last four digits of your SSN.">info</span>
+</li>
+<li class="p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-primary-container">fingerprint</span>
+<span class="font-body-md">Social Security Number</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-help" title="Generally only the last four digits are required for registration.">info</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Step 3: Choose Your Method -->
+<section class="relative step-line flex gap-lg">
+<div class="flex-shrink-0 z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant flex items-center justify-center font-bold">3</div>
+</div>
+<div class="flex-grow">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-xs">Choose Your Method</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Select the registration method that best fits your schedule and accessibility needs.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Online -->
+<div class="p-md border border-outline-variant rounded-lg flex flex-col items-center text-center gap-sm hover:shadow-md hover:border-primary transition-all cursor-pointer bg-white">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-primary-container">devices</span>
+</div>
+<h3 class="font-label-lg">Online</h3>
+<p class="text-body-sm text-on-surface-variant">Fastest method. Available in 42 states + DC.</p>
+</div>
+<!-- Mail -->
+<div class="p-md border border-outline-variant rounded-lg flex flex-col items-center text-center gap-sm hover:shadow-md hover:border-primary transition-all cursor-pointer bg-white">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-primary-container">mail</span>
+</div>
+<h3 class="font-label-lg">By Mail</h3>
+<p class="text-body-sm text-on-surface-variant">Print the National Mail Voter Registration Form.</p>
+</div>
+<!-- In-Person -->
+<div class="p-md border border-outline-variant rounded-lg flex flex-col items-center text-center gap-sm hover:shadow-md hover:border-primary transition-all cursor-pointer bg-white">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-primary-container">location_on</span>
+</div>
+<h3 class="font-label-lg">In-Person</h3>
+<p class="text-body-sm text-on-surface-variant">Visit your local election office or DMV.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 4: Confirm Registration -->
+<section class="relative last-step flex gap-lg">
+<div class="flex-shrink-0 z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant flex items-center justify-center font-bold">4</div>
+</div>
+<div class="flex-grow">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-xs">Confirm Registration</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Registration isn't complete until you receive your voter card or see your status updated online.</p>
+<div class="p-lg bg-tertiary-fixed text-primary rounded-lg border border-on-tertiary-container/20 flex flex-col items-center text-center gap-md">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1; font-size: 40px;">verified</span>
+<div>
+<h3 class="font-headline-sm mb-xs">Ready to begin?</h3>
+<p class="font-body-md mb-lg">Start your official registration through our secure portal or your state's website.</p>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-lg shadow-lg hover:scale-105 transition-transform active:opacity-90">Start Registration Now</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Information Cards (Bento Grid Style) -->
+<div class="max-w-[1280px] mt-xl grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="md:col-span-2 p-lg bg-primary-container text-on-primary-fixed rounded-xl flex flex-col justify-between overflow-hidden relative group">
+<div class="relative z-10">
+<h3 class="font-headline-sm mb-sm text-white">Need Help?</h3>
+<p class="font-body-md text-on-primary-container mb-md">Our institutional advisors are available 24/7 to answer complex questions regarding absentee ballots or out-of-state registration.</p>
+<button class="flex items-center gap-xs font-label-lg text-white">
+                        Talk to an advisor
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-10 transform rotate-12 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 160px;">support_agent</span>
+</div>
+</div>
+<div class="p-lg bg-surface-container-highest rounded-xl border border-outline-variant">
+<span class="material-symbols-outlined text-primary mb-sm">event</span>
+<h3 class="font-label-lg mb-xs">Key Deadlines</h3>
+<p class="text-body-sm text-on-surface-variant">Check your state's specific registration cutoff dates.</p>
+</div>
+<div class="p-lg bg-surface-container-highest rounded-xl border border-outline-variant">
+<span class="material-symbols-outlined text-primary mb-sm">library_books</span>
+<h3 class="font-label-lg mb-xs">Resources</h3>
+<p class="text-body-sm text-on-surface-variant">Downloadable PDF guides and multi-language support.</p>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center max-w-[1280px] mx-auto bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+<div class="mb-gutter md:mb-0">
+<div class="font-bold text-slate-900 dark:text-white font-serif newsreader text-sm mb-xs">CivicPath</div>
+<div class="font-serif newsreader text-sm text-slate-500 dark:text-slate-400">© 2024 Election Process Education. Institutional Trust &amp; Modern Accessibility.</div>
+</div>
+<div class="flex gap-gutter">
+<a class="font-serif newsreader text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Privacy Policy</a>
+<a class="font-serif newsreader text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Terms of Service</a>
+<a class="font-serif newsreader text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Accessibility</a>
+<a class="font-serif newsreader text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Contact Us</a>
+</div>
+</footer>
+</body></html>

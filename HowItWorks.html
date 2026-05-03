@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#57657b",
+                      "inverse-primary": "#bec6e0",
+                      "surface-container-low": "#f2f4f6",
+                      "secondary": "#515f74",
+                      "on-primary": "#ffffff",
+                      "on-background": "#191c1e",
+                      "background": "#f7f9fb",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "inverse-surface": "#2d3133",
+                      "on-primary-fixed": "#131b2e",
+                      "on-primary-container": "#7c839b",
+                      "on-tertiary-fixed": "#40000c",
+                      "primary-fixed-dim": "#bec6e0",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#40000c",
+                      "secondary-container": "#d5e3fd",
+                      "surface-tint": "#565e74",
+                      "surface-bright": "#f7f9fb",
+                      "on-secondary-fixed": "#0d1c2f",
+                      "on-tertiary-container": "#f83256",
+                      "surface": "#f7f9fb",
+                      "tertiary": "#000000",
+                      "primary-fixed": "#dae2fd",
+                      "secondary-fixed-dim": "#b9c7e0",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "surface-container": "#eceef0",
+                      "inverse-on-surface": "#eff1f3",
+                      "outline-variant": "#c6c6cd",
+                      "surface-variant": "#e0e3e5",
+                      "surface-dim": "#d8dadc",
+                      "tertiary-fixed": "#ffdada",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "outline": "#76777d",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-secondary-fixed-variant": "#3a485c",
+                      "on-error-container": "#93000a",
+                      "surface-container-high": "#e6e8ea",
+                      "secondary-fixed": "#d5e3fd",
+                      "primary": "#000000",
+                      "error-container": "#ffdad6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface-variant": "#45464d",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#191c1e",
+                      "primary-container": "#131b2e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sm": "16px",
+                      "xs": "8px",
+                      "margin": "32px",
+                      "xl": "64px",
+                      "base": "4px",
+                      "lg": "40px",
+                      "gutter": "24px",
+                      "md": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Public Sans"],
+                      "label-lg": ["Public Sans"],
+                      "label-md": ["Public Sans"],
+                      "body-sm": ["Public Sans"],
+                      "headline-lg": ["Newsreader"],
+                      "headline-md": ["Newsreader"],
+                      "body-md": ["Public Sans"],
+                      "headline-sm": ["Newsreader"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full flex justify-between items-center px-8 h-16 max-w-[1280px] mx-auto bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+<div class="text-xl font-bold text-slate-900 dark:text-white font-serif newsreader tracking-tight">CivicPath</div>
+<nav class="hidden md:flex gap-8 items-center h-full">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-serif newsreader tracking-tight transition-colors duration-200 h-full flex items-center" href="#">Timeline</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-serif newsreader tracking-tight transition-colors duration-200 h-full flex items-center" href="#">Registration</a>
+<a class="text-slate-900 dark:text-white font-semibold border-b-2 border-slate-900 dark:border-white h-full flex items-center font-serif newsreader tracking-tight" href="#">How it Works</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-serif newsreader tracking-tight transition-colors duration-200 h-full flex items-center" href="#">Resources</a>
+</nav>
+<button class="bg-primary text-on-primary px-sm py-xs rounded hover:opacity-90 transition-opacity active:opacity-80 font-label-lg">
+            Register to Vote
+        </button>
+</header>
+<main class="max-w-[1280px] mx-auto px-8 py-xl">
+<!-- Hero Section -->
+<section class="mb-xl max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg mb-md text-primary">How Democracy Operates</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                Understanding the mechanical foundations of our election system is the first step toward confident participation. Explore our clear guides on the processes that shape our government.
+            </p>
+</section>
+<!-- Bento Grid: Core Concepts -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+<!-- The Electoral College -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant p-md rounded-xl hover:border-primary transition-colors group">
+<div class="flex flex-col h-full">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="account_balance">account_balance</span>
+<h2 class="font-headline-md text-headline-md">The Electoral College</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-md flex-grow">
+<div class="space-y-sm">
+<p class="font-body-md text-on-surface-variant">Instead of a direct popular vote, U.S. Presidents are elected by a group of "electors" chosen by each state.</p>
+<ul class="space-y-xs">
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-on-primary-container mt-1" data-icon="check_circle">check_circle</span>
+<span class="text-body-sm"><strong class="font-bold">538 Total Electors:</strong> Representing the House, Senate, and DC.</span>
+</li>
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-on-primary-container mt-1" data-icon="check_circle">check_circle</span>
+<span class="text-body-sm"><strong class="font-bold">270 to Win:</strong> The magic number required to secure the Presidency.</span>
+</li>
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-on-primary-container mt-1" data-icon="check_circle">check_circle</span>
+<span class="text-body-sm"><strong class="font-bold">State Allocations:</strong> Based on population size and census data.</span>
+</li>
+</ul>
+</div>
+<div class="relative overflow-hidden rounded-lg min-h-[200px]">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A sophisticated digital map of the United States rendered in a minimalist style. The states are colored in muted tones of slate and navy, with subtle glowing points of light representing electoral votes. The overall aesthetic is clean, professional, and institutional, using high-key lighting to maintain a modern light-mode feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9j8ufswSYMZNrN52fiqnOb0dfhI2i85ZtXryStLAbqLr8QA97opXcTyIVo1qH06YCGpmKTVTjrKY045J5Fao3asEFif5qFzOm3nWlkIQlGTspz6kPU1tpR2gx1sERoBp87yVpJheVtpIj5RDjRFxuCEx8CiYj9w_BGWvRBwZ4vc9bXqaeN3BUnfLflkOX4eqa7ZS3LnReGvaUzlONM53E1Cat89l3-AOPSftWO0sxhJ41Ho-r1l8KgIyfJf9LZuh3LwScZfmBzQ"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Your Voting Rights -->
+<div class="md:col-span-4 bg-primary-container text-on-primary p-md rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-on-primary text-4xl mb-sm" data-icon="gavel">gavel</span>
+<h2 class="font-headline-sm text-headline-sm mb-sm text-white">Your Voting Rights</h2>
+<p class="font-body-sm text-on-primary-container mb-md">Protected by the Constitution and federal law, your right to vote is fundamental to democracy.</p>
+</div>
+<div class="space-y-sm">
+<div class="bg-white/10 p-sm rounded border border-white/20">
+<span class="font-label-md block mb-xs">FEDERAL PROTECTION</span>
+<p class="text-body-sm italic">"The right of citizens of the United States to vote shall not be denied or abridged."</p>
+</div>
+<button class="w-full bg-white text-primary py-xs font-label-lg rounded hover:bg-surface-container-low transition-colors">
+                        View Bill of Rights
+                    </button>
+</div>
+</div>
+</div>
+<!-- How Votes are Counted: Step-by-Step Guide -->
+<section class="mb-xl">
+<h2 class="font-headline-md text-headline-md mb-lg">How Votes Are Counted</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter relative">
+<!-- Step 1 -->
+<div class="relative z-10">
+<div class="flex items-center gap-xs mb-sm">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">1</div>
+<div class="h-px bg-outline-variant flex-grow md:hidden"></div>
+</div>
+<h3 class="font-label-lg mb-xs">Verification</h3>
+<p class="font-body-sm text-on-surface-variant">Poll workers verify voter eligibility and secure the ballot containers.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10">
+<div class="flex items-center gap-xs mb-sm">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">2</div>
+<div class="h-px bg-outline-variant flex-grow md:hidden"></div>
+</div>
+<h3 class="font-label-lg mb-xs">Tabulation</h3>
+<p class="font-body-sm text-on-surface-variant">Ballots are scanned by high-speed machines or counted manually by bipartisan teams.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10">
+<div class="flex items-center gap-xs mb-sm">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">3</div>
+<div class="h-px bg-outline-variant flex-grow md:hidden"></div>
+</div>
+<h3 class="font-label-lg mb-xs">Canvassing</h3>
+<p class="font-body-sm text-on-surface-variant">Election officials aggregate results from all precincts to ensure mathematical accuracy.</p>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10">
+<div class="flex items-center gap-xs mb-sm">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">4</div>
+</div>
+<h3 class="font-label-lg mb-xs">Certification</h3>
+<p class="font-body-sm text-on-surface-variant">Final results are officially signed and certified by the Secretary of State or Board of Elections.</p>
+</div>
+<!-- Decorative Connecting Line (Desktop) -->
+<div class="hidden md:block absolute top-4 left-4 right-4 h-0.5 bg-outline-variant -z-0"></div>
+</div>
+</section>
+<!-- Ballot Basics -->
+<section>
+<h2 class="font-headline-md text-headline-md mb-lg">Ballot Basics</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Standard Paper -->
+<div class="p-md border border-outline-variant bg-surface-container-lowest rounded-xl hover:shadow-sm transition-shadow">
+<span class="material-symbols-outlined text-primary mb-sm" data-icon="description">description</span>
+<h3 class="font-headline-sm mb-xs">Paper Ballots</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">The gold standard for security. Voters fill in ovals or boxes manually, creating a tangible physical audit trail.</p>
+<div class="bg-surface-container p-sm rounded text-xs font-label-md text-on-secondary-container">
+                        USED BY: 70% OF PRECINCTS
+                    </div>
+</div>
+<!-- Mail-In -->
+<div class="p-md border border-outline-variant bg-surface-container-lowest rounded-xl hover:shadow-sm transition-shadow">
+<span class="material-symbols-outlined text-primary mb-sm" data-icon="mail">mail</span>
+<h3 class="font-headline-sm mb-xs">Mail-In / Absentee</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">Ballots delivered to your home. Signatures are matched against voter registration records for authentication.</p>
+<div class="bg-surface-container p-sm rounded text-xs font-label-md text-on-secondary-container">
+                        ENHANCED ACCESSIBILITY
+                    </div>
+</div>
+<!-- Digital -->
+<div class="p-md border border-outline-variant bg-surface-container-lowest rounded-xl hover:shadow-sm transition-shadow">
+<span class="material-symbols-outlined text-primary mb-sm" data-icon="touch_app">touch_app</span>
+<h3 class="font-headline-sm mb-xs">DRE Systems</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">Direct Recording Electronic systems with touchscreens. Most modern units now include a paper backup.</p>
+<div class="bg-surface-container p-sm rounded text-xs font-label-md text-on-secondary-container">
+                        IMMEDIATE TABULATION
+                    </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center max-w-[1280px] mx-auto bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 font-serif newsreader text-sm mt-auto">
+<div class="mb-md md:mb-0">
+<span class="font-bold text-slate-900 dark:text-white block mb-2">CivicPath</span>
+<p class="text-slate-500 dark:text-slate-400">© 2024 Election Process Education. Institutional Trust &amp; Modern Accessibility.</p>
+</div>
+<div class="flex gap-sm">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors cursor-pointer" href="#">Accessibility</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors cursor-pointer" href="#">Contact Us</a>
+</div>
+</footer>
+</body></html>
